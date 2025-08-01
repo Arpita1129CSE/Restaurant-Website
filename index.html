@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpiceCraft</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Brush Script MT', cursive, Arial, sans-serif;
+            background: url('https://images.pexels.com/photos/16048052/pexels-photo-16048052.jpeg?cs=srgb&dl=pexels-onbab-16048052.jpg&fm=jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        header h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 2.2em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        main {
+            display: none;
+            /* hidden until welcome page is clicked */
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            margin: 20px;
+        }
+
+        section {
+            flex: 1 1 300px;
+            max-width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        section h2 {
+            color: #e67e22;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 5px;
+            text-align: center;
+            font-size: 1.4em;
+            cursor: pointer;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .dish-name {
+            text-align: center;
+            font-weight: bold;
+            color: #8e44ad;
+            font-size: 1em;
+        }
+
+        .price {
+            text-align: center;
+            color: #c0392b;
+            font-size: 0.9em;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 0.85em;
+            color: #555;
+        }
+
+        .menu-heading {
+            width: 100%;
+            text-align: center;
+            font-size: 1.8em;
+            color: #d35400;
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Welcome overlay styles */
+        #welcomePage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8) url('https://images.pexels.com/photos/16048052/pexels-photo-16048052.jpeg?cs=srgb&dl=pexels-onbab-16048052.jpg&fm=jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            z-index: 9999;
+        }
+
+        #welcomePage h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        #enterButton {
+            font-size: 1.2em;
+            padding: 10px 25px;
+            background: #e67e22;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transition: background 0.3s;
+        }
+
+        #enterButton:hover {
+            background: #d35400;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Welcome page overlay -->
+    <div id="welcomePage">
+        <h1>Welcome to SpiceCraft</h1>
+        <button id="enterButton">Enter Restaurant</button>
+    </div>
+
+    <header>
+        <h1>SpiceCraft</h1>
+    </header>
+    <main>
+        <div class="menu-heading">Menu</div>
+        <section>
+            <h2 onclick="toggleMenu('veg')">Veg Menu</h2>
+            <div id="veg" class="hidden">
+                <img src="https://www.cookwithmanali.com/wp-content/uploads/2015/07/Restaurant-Style-Recipe-Paneer-Tikka-500x500.jpg"
+                    alt="Paneer Tikka">
+                <div class="dish-name">Paneer Tikka</div>
+                <div class="price">₹250</div>
+                <div class="description">Marinated paneer grilled to perfection with spices.</div>
+                <img src="https://maharajaroyaldining.com/wp-content/uploads/2024/05/Butter-Naan-2.webp"
+                    alt="Butter Naan">
+                <div class="dish-name">Butter Naan</div>
+                <div class="price">₹60</div>
+                <div class="description">Soft, fluffy Indian bread brushed with butter.</div>
+            </div>
+        </section>
+        <section>
+            <h2 onclick="toggleMenu('nonveg')">Non-Veg Menu</h2>
+            <div id="nonveg" class="hidden">
+                <img src="https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg"
+                    alt="Chicken Biryani">
+                <div class="dish-name">Chicken Biryani</div>
+                <div class="price">₹350</div>
+                <div class="description">Aromatic basmati rice cooked with marinated chicken and spices.</div>
+                <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2022/06/chicken-tikka-kebab.jpg"
+                    alt="Chicken Tikka">
+                <div class="dish-name">Chicken Tikka</div>
+                <div class="price">₹300</div>
+                <div class="description">Chunks of chicken grilled with traditional Indian spices.</div>
+            </div>
+        </section>
+        <section>
+            <h2 onclick="toggleMenu('desserts')">Desserts & Beverages</h2>
+            <div id="desserts" class="hidden">
+                <img src="http://almondhouse.com/cdn/shop/files/1_IMG_9491_1e1968b7-b144-49ba-a4ed-2659e95a3bcb.jpg?v=1703680462"
+                    alt="Gulab Jamun">
+                <div class="dish-name">Gulab Jamun</div>
+                <div class="price">₹60</div>
+                <div class="description">Soft, sweet dough balls soaked in sugar syrup.</div>
+                <img src="https://themagicsaucepan.com/wp-content/uploads/2018/05/20180511-salt-lassi-0061-500x500.jpg"
+                    alt="Lassi">
+                <div class="dish-name">Lassi</div>
+                <div class="price">₹80</div>
+                <div class="description">Refreshing yogurt-based drink, sweet or salty.</div>
+            </div>
+        </section>
+        <section>
+            <h2>Reservations</h2>
+            <img src="https://thumbs.dreamstime.com/b/check-booking-hotel-illustration-out-menities-loction-price-discount-del-check-booking-hotel-check-booking-hotel-369569978.jpg"
+                alt="Reservations">
+            <p>Reserve your table for family dinners, celebrations, or a quiet evening. Call us at +91-987654XXXX or
+                email reservations@lipsmackingbistro.com to secure your spot and enjoy a great dining experience.</p>
+        </section>
+        <section>
+            <h2>Events</h2>
+            <img src="https://www.aleitevents.com/wp-content/uploads/2019/02/ABCF1-19-scaled.jpg" alt="Events">
+            <h3>Upcoming Events</h3>
+            <div class="event-item">Friday Live Music – August 10th</div>
+            <div class="event-item">Food Festival – August 20th</div>
+            <div class="event-item">Chef's Special Night – September 12th</div>
+        </section>
+    </main>
+    <script>
+        document.getElementById("enterButton").onclick = function () {
+            document.getElementById("welcomePage").style.display = "none";
+            document.querySelector("main").style.display = "flex";
+        }
+        function toggleMenu(id) {
+            var elem = document.getElementById(id);
+            elem.classList.toggle('hidden');
+        }
+    </script>
+</body>
+
+</html>
